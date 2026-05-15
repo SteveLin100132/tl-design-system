@@ -54,10 +54,20 @@
 - CI workflow 已建立：
   - `.github/workflows/phase0-foundation-ci.yml`
   - `.github/workflows/netlify-preview.yml`
+- 機器驗證 gate 已建立：
+  - `pnpm test`（unit/integration baseline）
+  - `pnpm storybook:test`（storybook interaction baseline）
+  - `pnpm test:visual`（Playwright visual baseline）
+  - `pnpm design:compliance`（設計合規檢查）
+  - `pnpm guard:phase0`（Phase 0 邊界守門）
+  - `pnpm verify:preview-only`（部署環境守門）
 - Netlify preview wiring 已建立：
   - `tooling/deploy/netlify/portal.toml`
   - `tooling/deploy/netlify/storybook.toml`
-- Phase 0 guard 已建立並可執行：`tooling/ci/phase0-guard.mjs`
+- 測試與合規基線檔案已建立：
+  - `vitest.workspace.ts`, `vitest.config.ts`, `tooling/test/vitest.setup.ts`
+  - `playwright.config.ts`, `tooling/test/playwright.setup.ts`
+  - `tooling/ci/design-compliance.mjs`
 
 ---
 

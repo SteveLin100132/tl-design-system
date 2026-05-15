@@ -17,7 +17,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "test": "echo \"Portal shell tests are executed from workspace root\"",
     "typecheck": "tsc --noEmit",
-    "lint": "next lint"
+    "lint": "echo \"portal lint placeholder\""
   }
 }

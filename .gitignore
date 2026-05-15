@@ -10,6 +10,10 @@ coverage/
 .storybook-static/
 .next/
 out/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.turbo/
 
 # Env
 .env*

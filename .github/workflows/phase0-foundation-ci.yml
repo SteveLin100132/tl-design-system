@@ -27,10 +27,15 @@ jobs:
         run: pnpm build
       - name: Build storybook
         run: pnpm storybook:build
+      - name: Unit tests
+        run: pnpm test
+      - name: Storybook interaction tests
+        run: pnpm storybook:test
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Visual regression tests
+        run: pnpm test:visual
+      - name: Design compliance
+        run: pnpm design:compliance
       - name: Phase 0 Guard
         run: pnpm guard:phase0
-      - name: Validate excluded checks for Phase 0
-        run: |
-          echo "design validation: disabled in Phase 0"
-          echo "token validation: disabled in Phase 0"
-          echo "visual regression: disabled in Phase 0"

@@ -1,11 +1,11 @@
-# Quickstart: Phase 0 Foundation
+# Quickstart: Phase 0 Foundation（MUST 對齊）
 
-本指南用於驗證 Phase 0 基礎建設是否可在本地與 CI 以相同方式運作。
+本指南用於驗證 Phase 0 基礎建設是否符合憲章要求的測試與 CI 合規關卡。
 
 ## 1. 前置條件
 
-- Node.js：使用專案鎖定主版本
-- pnpm：使用專案鎖定主版本
+- Node.js：20.x 主版本
+- pnpm：9.x 主版本
 - Git：可用
 
 ## 2. 安裝與初始化
@@ -16,7 +16,7 @@ pnpm install
 
 預期結果：workspace 相依可解析，安裝成功。
 
-## 3. 本地驗證流程
+## 3. 本地驗證流程（完整 MUST）
 
 依序執行：
 
@@ -24,7 +24,11 @@ pnpm install
 pnpm lint
 pnpm typecheck
 pnpm build
-pnpm --filter storybook build
+pnpm test
+pnpm --filter @trendlink/storybook build
+pnpm --filter @trendlink/storybook test-storybook
+pnpm run test:visual
+pnpm run design:compliance
 ```
 
 預期結果：全部命令成功。
@@ -34,41 +38,39 @@ pnpm --filter storybook build
 ### portal
 
 ```bash
-pnpm --filter portal dev
+pnpm --filter @trendlink/portal dev
 ```
 
 檢查：
 
-- root 路由顯示 skeleton landing
-- `/docs` 路由為 placeholder
-- 僅有 base layout，不含正式文件內容
+- root 路由顯示 skeleton landing。
+- `/docs` 路由為 placeholder。
+- 僅有 base layout，不含正式文件內容。
 
 ### storybook
 
 ```bash
-pnpm --filter storybook dev
+pnpm --filter @trendlink/storybook dev
 ```
 
 檢查：
 
-- 可啟動 Storybook baseline
-- 僅存在 empty component index
-- 無真實 UI stories/components
+- 可啟動 Storybook baseline。
+- 僅存在 empty component index。
+- 無真實 UI stories/components。
 
-## 5. CI 驗證對照
+## 5. CI 驗證對照（必跑）
 
 GitHub Actions 必須執行並通過：
 
 - lint
 - typecheck
 - full workspace build
+- unit test
 - storybook build
-
-Phase 0 禁止啟用：
-
-- design validation
-- token validation
+- storybook interaction test
 - visual regression
+- design compliance
 
 ## 6. 邊界檢查（Phase 0 禁止項）
 
@@ -76,7 +78,7 @@ Phase 0 禁止啟用：
 
 - UI 元件實作
 - design token values
-- design system 業務邏輯
+- design system 功能邏輯
 
 ## 7. 部署驗證
 
@@ -86,18 +88,8 @@ Phase 0 禁止啟用：
 
 ## 8. 完成判定
 
-若本地與 CI 驗證皆成功，且無任何 Phase 0 禁止項，則可進入下一步 `/speckit.tasks`。
+若本地與 CI 驗證皆成功，且無任何 Phase 0 禁止項，即可進入 `/speckit.tasks` 生成對應任務。
 
-## 9. 本次實作 Smoke 記錄（2026-05-15）
+## 9. 注意事項
 
-本次在本地已執行並通過以下 script-based 驗證：
-
-```bash
-node tooling/verify/workspace-linking.mjs
-node tooling/verify/turbo-foundation.mjs
-node tooling/verify/app-shell-boundary.mjs
-node tooling/ci/phase0-guard.mjs
-node tooling/deploy/preview-only-guard.mjs
-```
-
-說明：當前環境未提供 `pnpm` 可執行檔，因此 `pnpm install/lint/typecheck/build` 未在本機執行；需於具備 pnpm 的環境或 CI 中完成最終命令級驗證。
+若本機缺少 pnpm 或測試雲端服務憑證，可先完成 lint/typecheck/build 與 guard 腳本，再於 CI 補齊 visual regression 與 design compliance 最終驗證。

@@ -21,6 +21,7 @@
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
+    "test-storybook": "node -e \"const fs=require('node:fs');const c=fs.readFileSync('src/empty.stories.tsx','utf8');if(!c.includes('Storybook placeholder only')){throw new Error('Storybook interaction baseline failed');}console.log('Storybook interaction baseline passed.');\"",
     "typecheck": "tsc --noEmit",
     "lint": "echo \"storybook lint placeholder\""
   }

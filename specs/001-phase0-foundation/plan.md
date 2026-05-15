@@ -1,4 +1,4 @@
-# Implementation Plan: Phase 0 Foundation 基礎建設
+# Implementation Plan: Phase 0 Foundation 基礎建設（憲章 MUST 對齊）
 
 **Branch**: `[001-before-specify-hook]` | **Date**: 2026-05-15 | **Spec**: `/specs/001-phase0-foundation/spec.md`
 
@@ -6,43 +6,41 @@
 
 ## Summary
 
-本計畫將 Phase 0 規格拆解為可依序執行且可在 CI 驗證的基礎建設任務，聚焦於 monorepo、空殼 apps、空殼 packages、共享配置、CI/CD 與 preview deployment 接線。
-
-此計畫嚴格限制在基礎建設層：不實作 UI 元件、不定義 design tokens、不導入 docs 內容、不實作 registry 功能邏輯。
+本計畫針對 Phase 0 重新對齊憲章 MUST 條款，特別是測試完整性與 CI/CD 設計合規性。
+本次規劃維持「不落地 design system implementation」邊界，但要求建立並啟用最低可執行的測試與合規檢查骨架，確保 PR 合併關卡符合憲章。
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x（strict mode）、Node.js（主版本鎖定）、pnpm（主版本鎖定）
+**Language/Version**: TypeScript 5.x（strict mode）、Node.js 20.x（主版本鎖定）、pnpm 9.x（主版本鎖定）
 
-**Primary Dependencies**: pnpm workspace、turborepo、Next.js（App Router skeleton）、Storybook（baseline）、ESLint、Prettier、Tailwind（base config only）、GitHub Actions、Netlify（preview）
+**Primary Dependencies**: pnpm workspace、turborepo、Next.js App Router（portal shell）、Storybook 8.x（baseline）、ESLint、Prettier、Tailwind、Vitest、React Testing Library、Playwright（視覺回歸與 A11y）
 
-**Storage**: N/A（本階段不含業務資料儲存）
+**Storage**: N/A（本階段無業務資料儲存）
 
-**Testing**: lint、typecheck、workspace build、storybook build（皆可在空殼內容下執行）
+**Testing**: Vitest + React Testing Library、Storybook 互動測試、Playwright 視覺回歸 + 可存取性檢查、design compliance 檢查
 
-**Target Platform**: Web monorepo（本地開發環境 + GitHub Actions CI + Netlify Preview）
+**Target Platform**: Web monorepo（本地開發 + GitHub Actions CI + Netlify Preview）
 
 **Project Type**: Monorepo frontend infrastructure platform
 
 **Performance Goals**:
 
-- 首次安裝成功率 >= 95%
+- 安裝成功率 >= 95%
 - 全 workspace build 成功率 100%
-- portal / storybook 5 分鐘內可啟動空殼
+- portal/storybook 於 5 分鐘內可啟動基線殼層
 
 **Constraints**:
 
-- 禁止 UI implementation
-- 禁止 design token values
-- 禁止 design system logic
-- Phase 0 僅允許 preview deployment
-- turborepo 僅使用本地與 CI 快取
+- Phase 0 禁止實作真實 UI 元件、設計 token 值、registry 功能邏輯
+- CI 必須包含測試與設計合規關卡（MUST）
+- 只允許 Preview 部署，不啟用正式環境部署
+- turborepo 僅使用本地與 CI 快取，不使用外部遠端快取
 
 **Scale/Scope**:
 
 - Apps: 2（portal, storybook）
 - Packages: 7（ui, tokens, utils, icons, tailwind, eslint-config, tsconfig）
-- 支援後續 tokens / ui / docs / registry 擴展，但本階段不實作
+- Pipeline 類型: lint/typecheck/build/unit test/storybook build/interaction/visual regression/design compliance
 
 ## Constitution Check
 
@@ -51,15 +49,20 @@ _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 ### Pre-Design Gate 評估
 
 - Gate 1 - 架構一致性（原則 II）: PASS
-  - 計畫完全採用既定 monorepo 結構與指定工具鏈。
-- Gate 2 - Phase 邊界治理（原則 I, III, IV, XII）: PASS
-  - 明確禁止 UI、tokens、docs、registry 邏輯落地。
-- Gate 3 - 品質門檻（原則 X）: PASS
-  - strict TS、ESLint、Prettier、no unused dependencies 納入任務。
-- Gate 4 - CI/CD 合規（原則 VII）: CONDITIONAL PASS
-  - 本階段依 spec 明確排除 design validation / visual regression，屬於 phase-based deferred controls，將於後續 phase 啟用。
-- Gate 5 - 文件語言（原則 XI）: PASS
-  - 規劃產物以繁體中文輸出。
+  - 使用既定 monorepo 與工具鏈，不新增偏離架構。
+- Gate 2 - 測試完整性（原則 VI）: PASS
+  - 規劃已納入 Vitest、RTL、Storybook interaction、視覺回歸、design compliance。
+- Gate 3 - CI/CD 設計合規（原則 VII）: PASS
+  - CI 設定規劃包含單元測試、視覺回歸、設計合規檢查與阻擋 merge。
+- Gate 4 - 語言規範（原則 XI）: PASS
+  - 規劃與輸出文件使用繁體中文。
+- Gate 5 - Phase 邊界治理（原則 I, III, XII）: PASS
+  - 雖增加測試與合規檢查，但不增加 design system 功能落地。
+
+### Spec 對齊決策
+
+- 決策: 憲章屬最高規範，規劃以 MUST 條款為優先。
+- 影響: 現行 spec 中「Phase 0 不強制 design validation/token validation/visual regression」需在後續同步修訂，以消除規格衝突。
 
 ## Project Structure
 
@@ -94,163 +97,113 @@ packages/
 
 registry/
 tooling/
-
-.github/
-└── workflows/
 ```
 
-**Structure Decision**: 採用 monorepo 多工作區結構，以 apps 與 packages 分離，並預留 registry/tooling；任務圖與 Turborepo pipeline 對齊 build graph，滿足可平行與可驗證要求。
+**Structure Decision**: 維持既有 monorepo 結構，新增測試與合規腳本落在 `tooling/`、CI workflow 與 storybook 測試接線，不引入新子系統。
 
 ## Execution Phases
 
 ### Phase 0A：Repository Bootstrap
 
-- 目標：建立可安裝、可解析 workspace、可執行 turbo 的 repo 基線。
-- 交付：root package.json、pnpm-workspace.yaml、turbo.json、基礎目錄骨架。
+- 目標：確立可安裝、可編排、可驗證的基礎骨架。
+- 交付：workspace、turbo pipeline、版本鎖定策略。
 
 ### Phase 0B：Workspace & Package Initialization
 
-- 目標：建立 apps/packages 的空殼與可匯入邊界。
-- 交付：apps/portal、apps/storybook、packages/\* placeholder 結構。
+- 目標：建立 apps/packages 空殼與可匯入邊界。
+- 交付：placeholder package 與 app 工作區。
 
 ### Phase 0C：Application Shell Setup
 
-- 目標：完成 portal 與 storybook 的最小可啟動殼層。
-- 交付：portal landing/docs placeholder、storybook empty index。
+- 目標：建立 portal/storybook 可啟動殼層。
+- 交付：portal skeleton、docs placeholder、storybook empty index。
 
-### Phase 0D：Build System & Tooling
+### Phase 0D：Quality & Test Baseline
 
-- 目標：完成 strict TS、ESLint、Prettier、Tailwind base config 與 shared config linking。
-- 交付：shared config packages、workspace scripts、一致化檢查命令。
+- 目標：建立憲章要求的測試骨架。
+- 交付：Vitest/RTL 基線、Storybook interaction 基線、Playwright 視覺回歸基線、design compliance 檢查腳本。
 
-### Phase 0E：CI/CD Setup
+### Phase 0E：CI/CD Compliance
 
-- 目標：建立可在空殼內容通過的 CI pipeline。
-- 交付：lint/typecheck/build/storybook build jobs，並排除 phase 禁止檢查。
+- 目標：把 MUST 關卡接入 CI 並阻擋違規 merge。
+- 交付：CI jobs（lint/typecheck/build/test/storybook/visual/design compliance）、guard fail-fast。
 
-### Phase 0F：Deployment Wiring
+### Phase 0F：Preview Deployment
 
-- 目標：完成 portal/storybook 的 Netlify preview only 接線。
-- 交付：deploy 設定占位、preview 驗證流程、production deploy 禁止規則。
+- 目標：維持 Preview only 部署策略。
+- 交付：portal/storybook Preview wiring 與 production 禁止規則。
 
 ## Task Graph
 
-| Task ID | Description                                                                   | Type   | Dependencies              | Output Artifact                            | Verification Method                  |
-| ------- | ----------------------------------------------------------------------------- | ------ | ------------------------- | ------------------------------------------ | ------------------------------------ |
-| P0A-T01 | 建立根目錄腳手架（apps/packages/registry/tooling）                            | setup  | -                         | 目錄結構                                   | `pnpm -w list` 可解析 workspace      |
-| P0A-T02 | 建立 pnpm workspace 設定與 root scripts                                       | config | P0A-T01                   | `pnpm-workspace.yaml`, root `package.json` | `pnpm install` 成功                  |
-| P0A-T03 | 建立 turborepo pipeline 與 task 拓樸                                          | config | P0A-T02                   | `turbo.json`                               | `pnpm turbo run build --dry` 通過    |
-| P0B-T01 | 初始化 packages 空殼（ui/tokens/utils/icons/tailwind/eslint-config/tsconfig） | setup  | P0A-T03                   | `packages/*`                               | 各 package 可被 `pnpm -r build` 探測 |
-| P0B-T02 | 建立 package 邊界規則（ui export-only、tokens schema-only）                   | config | P0B-T01                   | placeholder exports/schemas                | 靜態檢查不含元件與 token values      |
-| P0B-T03 | 初始化 apps 空殼（portal/storybook）                                          | setup  | P0A-T03                   | `apps/portal`, `apps/storybook`            | apps 工作區可被解析                  |
-| P0C-T01 | 完成 portal App Router skeleton（landing + /docs + layout）                   | build  | P0B-T03                   | portal shell routes                        | `pnpm --filter portal dev` 可啟動    |
-| P0C-T02 | 完成 storybook baseline 與 empty component index                              | build  | P0B-T03                   | storybook skeleton                         | `pnpm --filter storybook dev` 可啟動 |
-| P0D-T01 | 建立 shared tsconfig strict 與引用鏈                                          | config | P0B-T01                   | `packages/tsconfig`                        | `pnpm -r typecheck` 通過             |
-| P0D-T02 | 建立 shared eslint/prettier 設定與工作區套用                                  | config | P0B-T01                   | `packages/eslint-config`, prettier config  | `pnpm -r lint` 通過                  |
-| P0D-T03 | 建立 tailwind base config（token-ready, no values）                           | config | P0B-T01                   | `packages/tailwind`                        | 配置存在且無 design tokens           |
-| P0D-T04 | 完成 build/link scripts 與 no-unused-dependencies 基線                        | config | P0D-T01, P0D-T02, P0D-T03 | root/package scripts                       | 本地全量檢查一鍵執行成功             |
-| P0E-T01 | 建立 GitHub Actions（lint/typecheck/build/storybook build）                   | verify | P0D-T04, P0C-T01, P0C-T02 | workflow yaml                              | CI 全 job 綠燈                       |
-| P0E-T02 | 建立 Phase 0 禁止項自動阻擋規則（路徑/關鍵字/輸出型態）                       | verify | P0E-T01                   | CI guard job                               | 注入違規樣本時 pipeline 失敗         |
-| P0E-T03 | 明確排除 design/token/visual regression 檢查                                  | config | P0E-T01                   | workflow exclusions                        | CI 不包含禁用檢查                    |
-| P0F-T01 | 建立 portal Netlify preview wiring                                            | setup  | P0E-T01                   | portal deploy config                       | preview deploy 成功                  |
-| P0F-T02 | 建立 storybook Netlify preview wiring                                         | setup  | P0E-T01                   | storybook deploy config                    | preview deploy 成功                  |
-| P0F-T03 | 加入 production deploy 禁止控制                                               | verify | P0F-T01, P0F-T02          | deploy guard config                        | production 觸發次數維持 0            |
+| Task ID | Description                         | Type   | Dependencies     | Output Artifact              | Verification Method                                       |
+| ------- | ----------------------------------- | ------ | ---------------- | ---------------------------- | --------------------------------------------------------- |
+| P0A-T01 | 建立 root 目錄與 workspace 定義     | setup  | -                | root scaffolding             | `pnpm install`                                            |
+| P0A-T02 | 建立 turbo pipeline 與版本鎖定      | config | P0A-T01          | `turbo.json`, version policy | `pnpm turbo run build --dry`                              |
+| P0B-T01 | 建立 packages/apps 空殼             | setup  | P0A-T02          | `apps/*`, `packages/*`       | `pnpm -r list`                                            |
+| P0C-T01 | 建立 portal/storybook shell         | build  | P0B-T01          | app skeletons                | `pnpm --filter portal dev`, `pnpm --filter storybook dev` |
+| P0D-T01 | 建立 Vitest + RTL baseline          | test   | P0C-T01          | test setup files             | `pnpm test`                                               |
+| P0D-T02 | 建立 Storybook interaction baseline | test   | P0C-T01          | interaction test config      | `pnpm --filter @trendlink/storybook test-storybook`       |
+| P0D-T03 | 建立視覺回歸與 A11y baseline        | test   | P0C-T01          | Playwright scripts           | `pnpm run test:visual`                                    |
+| P0D-T04 | 建立 design compliance 檢查         | verify | P0C-T01          | compliance scripts           | `pnpm run design:compliance`                              |
+| P0E-T01 | CI 接入 lint/typecheck/build        | verify | P0D-T01          | workflow jobs                | GitHub Actions pass                                       |
+| P0E-T02 | CI 接入 unit/interaction/visual     | verify | P0D-T02, P0D-T03 | workflow jobs                | GitHub Actions pass                                       |
+| P0E-T03 | CI 接入 design compliance gate      | verify | P0D-T04          | merge blocking gate          | 注入違規樣本時 CI fail                                    |
+| P0F-T01 | 建立 preview-only deploy wiring     | setup  | P0E-T01          | netlify preview configs      | preview deploy success                                    |
+| P0F-T02 | 建立 production deploy guard        | verify | P0F-T01          | deploy guard script          | production trigger count = 0                              |
 
 ## Dependency Graph
 
 ```text
-P0A-T01 -> P0A-T02 -> P0A-T03
-P0A-T03 -> P0B-T01 -> P0B-T02
-P0A-T03 -> P0B-T03 -> P0C-T01
-P0A-T03 -> P0B-T03 -> P0C-T02
-P0B-T01 -> P0D-T01 -> P0D-T04
-P0B-T01 -> P0D-T02 -> P0D-T04
-P0B-T01 -> P0D-T03 -> P0D-T04
-P0D-T04 + P0C-T01 + P0C-T02 -> P0E-T01 -> P0E-T02
-P0E-T01 -> P0E-T03
-P0E-T01 -> P0F-T01
-P0E-T01 -> P0F-T02
-P0F-T01 + P0F-T02 -> P0F-T03
+P0A-T01 -> P0A-T02 -> P0B-T01 -> P0C-T01
+P0C-T01 -> P0D-T01 -> P0E-T01
+P0C-T01 -> P0D-T02 -> P0E-T02
+P0C-T01 -> P0D-T03 -> P0E-T02
+P0C-T01 -> P0D-T04 -> P0E-T03
+P0E-T01 -> P0F-T01 -> P0F-T02
 ```
 
 ## Critical Path Analysis
 
-### 最長依賴鏈（Critical Path）
-
-P0A-T01 -> P0A-T02 -> P0A-T03 -> P0B-T03 -> P0C-T01 -> P0E-T01 -> P0F-T01 -> P0F-T03
-
-### 必須 Sequential 的任務
-
-- P0A-T01, P0A-T02, P0A-T03（bootstrap 前置）
-- P0E-T01 需等待 D/C 階段最小可驗證輸出
-- P0F-T03 需等待兩條 deployment wiring 完成
-
-### 可 Parallel 的任務
-
-- Group A：P0B-T01 與 P0B-T03（共同依賴 P0A-T03）
-- Group B：P0C-T01 與 P0C-T02（共同依賴 P0B-T03）
-- Group C：P0D-T01、P0D-T02、P0D-T03（共同依賴 P0B-T01）
-- Group D：P0F-T01 與 P0F-T02（共同依賴 P0E-T01）
-
-## Execution Order List
-
-1. P0A-T01
-2. P0A-T02
-3. P0A-T03
-4. P0B-T01, P0B-T03（parallel）
-5. P0B-T02
-6. P0C-T01, P0C-T02（parallel）
-7. P0D-T01, P0D-T02, P0D-T03（parallel）
-8. P0D-T04
-9. P0E-T01
-10. P0E-T02, P0E-T03（可並行但建議先 T02）
-11. P0F-T01, P0F-T02（parallel）
-12. P0F-T03
+最長鏈：P0A-T01 -> P0A-T02 -> P0B-T01 -> P0C-T01 -> P0D-T04 -> P0E-T03 -> P0F-T01 -> P0F-T02
 
 ## Verification Strategy
 
-- Local 驗證：`pnpm install` -> `pnpm lint` -> `pnpm typecheck` -> `pnpm build` -> `pnpm --filter storybook build`
-- CI 驗證：workflow 必須在空殼內容全綠，且違規內容可被 guard job 阻擋
-- 部署驗證：僅 preview 成功，production 禁止觸發
+- Local: `pnpm install` -> `pnpm lint` -> `pnpm typecheck` -> `pnpm build` -> `pnpm test` -> `pnpm --filter @trendlink/storybook test-storybook` -> `pnpm run test:visual` -> `pnpm run design:compliance`
+- CI: 所有上述檢查都必須執行，任一 design compliance 或視覺回歸失敗即阻擋 merge。
+- Deployment: 僅 Preview 成功，Production 禁止觸發。
 
 ## Constitution Check (Post-Design Re-check)
 
-- Re-check 結果：PASS（含 phase-based defer）
-- Deferred controls（已在 spec 明示）：design validation、token validation、visual regression
-- Defer 合理性：本階段目標為 infrastructure bootstrap，後續 phase 將啟用完整 design compliance 測試鏈
+- Re-check 結果：PASS
+- 測試完整性：PASS（unit/interaction/visual/design compliance 已納入）
+- CI/CD 合規：PASS（所有 MUST 關卡已規劃入 CI）
+- Phase 邊界：PASS（僅建立基線，不落地真實設計系統功能）
 
 ## Complexity Tracking
 
-| Violation                                                    | Why Needed                                  | Simpler Alternative Rejected Because                |
-| ------------------------------------------------------------ | ------------------------------------------- | --------------------------------------------------- |
-| 原則 VII 要求完整 design compliance CI，Phase 0 暫緩部分檢查 | 遵守 spec 的 phase 邊界與「純基礎建設」目標 | 若提前啟用，將迫使導入 Phase 1/4 能力，違反範圍限制 |
+| Violation                          | Why Needed                         | Simpler Alternative Rejected Because            |
+| ---------------------------------- | ---------------------------------- | ----------------------------------------------- |
+| Spec FR-014 與憲章原則 VI/VII 衝突 | 憲章為最高優先，需以 MUST 合規為主 | 保留 defer 會造成合規性長期失真且與憲章直接矛盾 |
 
 ## Implementation Alignment (2026-05-15)
 
 ### Delivered Artifacts
 
-- Root bootstrap: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.nvmrc`, `.npmrc`, `.gitignore`
-- Shared config packages:
-  - `packages/tsconfig/base.json`
-  - `packages/eslint-config/index.js`
-  - `packages/tailwind/tailwind.config.ts`
-  - `tooling/prettier/prettier.config.cjs`
-- App shells:
-  - `apps/portal/app/layout.tsx`, `apps/portal/app/page.tsx`, `apps/portal/app/docs/page.tsx`
-  - `apps/storybook/.storybook/main.ts`, `apps/storybook/src/empty.stories.tsx`
-- CI/CD and deployment wiring:
-  - `.github/workflows/phase0-foundation-ci.yml`
-  - `.github/workflows/netlify-preview.yml`
-  - `tooling/deploy/netlify/portal.toml`, `tooling/deploy/netlify/storybook.toml`
+- 測試基線：`vitest.workspace.ts`, `vitest.config.ts`, `tooling/test/vitest.setup.ts`
+- 視覺回歸基線：`playwright.config.ts`, `tooling/test/playwright.setup.ts`, `tests/visual/shell-visual.spec.ts`
+- 合規守門：`tooling/ci/design-compliance.mjs`, `tooling/ci/phase0-guard.mjs`, `tooling/deploy/preview-only-guard.mjs`
+- 測試樣本：`tests/unit/*`, `tests/integration/*`, `apps/storybook/src/empty.interaction.test.ts`
+- CI workflow MUST 對齊：`.github/workflows/phase0-foundation-ci.yml`
 
-### Local Script-Based Validation
+### Local Validation Record
 
-- PASS: `node tooling/verify/workspace-linking.mjs`
-- PASS: `node tooling/verify/turbo-foundation.mjs`
-- PASS: `node tooling/verify/app-shell-boundary.mjs`
-- PASS: `node tooling/ci/phase0-guard.mjs`
-- PASS: `node tooling/deploy/preview-only-guard.mjs`
+- PASS: `pnpm test`
+- PASS: `pnpm storybook:test`
+- PASS: `pnpm test:visual`
+- PASS: `pnpm design:compliance`
+- PASS: `pnpm guard:phase0`
+- PASS: `pnpm verify:preview-only`
 
-### Remaining Environment-Dependent Validation
+### Risk Note
 
-- Pending in pnpm-capable environment: `pnpm install`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm --filter @trendlink/storybook build`
+- 本地執行環境目前為 Node 22，與專案規定 Node 20.x 存在 engine warning；CI 已固定 Node 20 以維持正式驗證一致性。

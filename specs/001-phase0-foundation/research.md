@@ -1,60 +1,58 @@
-# Phase 0 Research: Foundation 基礎建設
+# Phase 0 Research: Foundation 基礎建設（MUST 對齊）
 
-## Decision 1: Monorepo 工具鏈採 pnpm workspace + turborepo
+## Decision 1: 憲章優先於衝突規格敘述
 
-- Decision: 採用 pnpm workspace 進行依賴連結，turborepo 負責任務圖、快取與平行執行。
-- Rationale: 符合規格 FR-002/003/004，且可直接支持後續多 package 擴展。
+- Decision: 若 spec 與憲章 MUST 條款衝突，採用憲章作為執行依據，並要求回補 spec 修訂。
+- Rationale: 憲章定義為最高治理規範，若不優先會使 CI 規範失效。
 - Alternatives considered:
-  - npm workspaces: 可行但在 workspace 管理與效能策略上不如既有規格一致。
-  - yarn workspaces: 不符合明確「必須使用 pnpm」約束。
+  - 延續 spec defer 策略：會持續違反原則 VI、VII。
+  - 先修憲再實作：可行但會延遲現有合規風險修補。
 
-## Decision 2: Phase 任務切分為 0A~0F
+## Decision 2: CI 必須納入完整測試與合規基線
 
-- Decision: 使用 0A Repository Bootstrap、0B Workspace/Package、0C App Shell、0D Tooling、0E CI/CD、0F Deployment。
-- Rationale: 與使用者要求一致，且可形成清楚依賴順序與可平行分組。
+- Decision: CI 需包含 lint、typecheck、build、unit test、storybook interaction test、visual regression、design compliance。
+- Rationale: 直接對齊憲章原則 VI、VII，並建立可機器驗證的 merge gate。
 - Alternatives considered:
-  - 單一大階段一次完成: 依賴不透明，不利於驗證與追蹤風險。
+  - 只保留 lint/typecheck/build：無法覆蓋 design compliance 風險。
 
-## Decision 3: CI 以「可執行基線」為目標，排除 Phase 0 禁止檢查
+## Decision 3: 視覺回歸採 Playwright baseline
 
-- Decision: CI 僅包含 lint/typecheck/build/storybook build，且排除 design validation、token validation、visual regression。
-- Rationale: 符合 FR-013/014 與 Phase 0 範圍限制。
+- Decision: 以 Playwright 建立最小視覺回歸與 A11y 檢查流程，先覆蓋殼層頁面與 Storybook baseline。
+- Rationale: Phase 0 雖無真實 UI 元件，仍可先建立可擴展的測試管線。
 - Alternatives considered:
-  - 提前啟用 design/visual 檢查: 會提前導入 Phase 1/4 能力，違反本階段邊界。
+  - 後續階段才導入：會讓 CI 長期缺乏視覺/可存取性防線。
 
-## Decision 4: 邊界違規採 CI 自動阻擋
+## Decision 4: Storybook 互動測試採 test-storybook 流程
 
-- Decision: 以路徑、關鍵字、輸出型態三類規則在 CI 阻擋 Phase 0 違規內容。
-- Rationale: 來源於澄清決策，可降低純人工審查遺漏風險。
+- Decision: 啟用 Storybook interaction 測試命令與最小 smoke 測試案例。
+- Rationale: 滿足「Storybook 必須支援互動測試」條款，且成本低。
 - Alternatives considered:
-  - 僅人工 Code Review: 可執行但一致性不足。
-  - 僅 warning 不阻擋: 無法保證 FR-016 目標。
+  - 僅 build Storybook：無法驗證互動層行為。
 
-## Decision 5: 部署策略採 Netlify Preview only
+## Decision 5: design compliance 先以機械式規則落地
 
-- Decision: portal 與 storybook 皆僅提供 preview 部署，不啟用 production。
-- Rationale: 符合 FR-015 與 SC-006，兼顧可驗證與低風險。
+- Decision: 在 Phase 0 先以路徑、關鍵字、輸出型態、token 使用規則建立腳本與 CI gate。
+- Rationale: 可立即阻擋明顯違規，並保留後續擴展為 AST 或設計比對能力。
 - Alternatives considered:
-  - 直接 production deploy: 與 Phase 0 風險控制策略衝突。
+  - 純人工審查：一致性與可追溯性不足。
 
-## Decision 6: 版本策略鎖定 Node/pnpm 主版本
+## Decision 6: 部署仍維持 Preview only
 
-- Decision: 鎖定 Node 與 pnpm 主版本，允許修訂版浮動。
-- Rationale: 在重現性與維運彈性間取得平衡，符合 FR-019。
+- Decision: Netlify 僅部署 portal/storybook Preview，維持 production guard。
+- Rationale: 符合階段風險控制，且不與測試/CI MUST 衝突。
 - Alternatives considered:
-  - 完全不鎖版本: 容易造成 CI 與本地漂移。
-  - 鎖到精確版本: 維護成本較高。
+  - 啟用 production：不符合 Phase 0 目標。
 
-## Decision 7: Turborepo 快取策略採本地 + CI，無外部遠端快取
+## Decision 7: 工具鏈與版本策略維持既定標準
 
-- Decision: 使用本地快取與 CI 快取，不使用外部遠端快取服務。
-- Rationale: 符合 FR-020，降低 Phase 0 外部依賴與治理複雜度。
+- Decision: 持續使用 pnpm workspace + turborepo，並鎖定 Node/pnpm 主版本。
+- Rationale: 工具鏈穩定且已與現有倉庫一致。
 - Alternatives considered:
-  - 外部遠端快取: 對後續可有價值，但非本階段必要能力。
+  - 更換包管理器或任務編排器：會引入非必要遷移成本。
 
-## Decision 8: Shared config package 先建空殼可用性
+## Decision 8: 測試先建基線，不引入 UI 功能實作
 
-- Decision: 先交付 tsconfig/eslint/prettier/tailwind 可被匯入與套用的基線設定，不加入 design tokens。
-- Rationale: 同時滿足 FR-010/011/012/017 與 phase 邊界。
+- Decision: 僅建立測試骨架、檢查規則與最小樣本，不新增產品 UI 功能。
+- Rationale: 同時滿足 Phase 邊界與 MUST 合規。
 - Alternatives considered:
-  - 直接導入 token 映射: 屬於後續 phase。
+  - 為了測試而新增真實元件：違反 Phase 0 邊界。

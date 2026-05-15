@@ -43,6 +43,22 @@
 ✔ CI pipeline 可跑
 ✔ apps/ + packages/ 結構完成
 
+### ✅ Phase 0 執行現況（2026-05-15）
+
+- Monorepo 結構已建立：`apps/`, `packages/`, `registry/`, `tooling/`
+- pnpm workspace 與 turborepo 基線已建立：`pnpm-workspace.yaml`, `turbo.json`
+- Apps 空殼已建立：
+  - `apps/portal`（App Router skeleton + `/docs` placeholder）
+  - `apps/storybook`（baseline + empty component index）
+- Packages 空殼已建立：`ui`, `tokens`, `utils`, `icons`, `tailwind`, `eslint-config`, `tsconfig`
+- CI workflow 已建立：
+  - `.github/workflows/phase0-foundation-ci.yml`
+  - `.github/workflows/netlify-preview.yml`
+- Netlify preview wiring 已建立：
+  - `tooling/deploy/netlify/portal.toml`
+  - `tooling/deploy/netlify/storybook.toml`
+- Phase 0 guard 已建立並可執行：`tooling/ci/phase0-guard.mjs`
+
 ---
 
 # 🎨 Phase 1：Design Source Integration（最關鍵）

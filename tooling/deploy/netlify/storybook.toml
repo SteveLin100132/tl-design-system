@@ -1,0 +1,5 @@
+site = "storybook"
+environment = "preview"
+app = "@trendlink/storybook"
+command = "pnpm --filter @trendlink/storybook build"
+publish = "apps/storybook/storybook-static"

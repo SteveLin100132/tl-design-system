@@ -224,3 +224,33 @@ P0A-T01 -> P0A-T02 -> P0A-T03 -> P0B-T03 -> P0C-T01 -> P0E-T01 -> P0F-T01 -> P0F
 | Violation                                                    | Why Needed                                  | Simpler Alternative Rejected Because                |
 | ------------------------------------------------------------ | ------------------------------------------- | --------------------------------------------------- |
 | 原則 VII 要求完整 design compliance CI，Phase 0 暫緩部分檢查 | 遵守 spec 的 phase 邊界與「純基礎建設」目標 | 若提前啟用，將迫使導入 Phase 1/4 能力，違反範圍限制 |
+
+## Implementation Alignment (2026-05-15)
+
+### Delivered Artifacts
+
+- Root bootstrap: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.nvmrc`, `.npmrc`, `.gitignore`
+- Shared config packages:
+  - `packages/tsconfig/base.json`
+  - `packages/eslint-config/index.js`
+  - `packages/tailwind/tailwind.config.ts`
+  - `tooling/prettier/prettier.config.cjs`
+- App shells:
+  - `apps/portal/app/layout.tsx`, `apps/portal/app/page.tsx`, `apps/portal/app/docs/page.tsx`
+  - `apps/storybook/.storybook/main.ts`, `apps/storybook/src/empty.stories.tsx`
+- CI/CD and deployment wiring:
+  - `.github/workflows/phase0-foundation-ci.yml`
+  - `.github/workflows/netlify-preview.yml`
+  - `tooling/deploy/netlify/portal.toml`, `tooling/deploy/netlify/storybook.toml`
+
+### Local Script-Based Validation
+
+- PASS: `node tooling/verify/workspace-linking.mjs`
+- PASS: `node tooling/verify/turbo-foundation.mjs`
+- PASS: `node tooling/verify/app-shell-boundary.mjs`
+- PASS: `node tooling/ci/phase0-guard.mjs`
+- PASS: `node tooling/deploy/preview-only-guard.mjs`
+
+### Remaining Environment-Dependent Validation
+
+- Pending in pnpm-capable environment: `pnpm install`, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm --filter @trendlink/storybook build`

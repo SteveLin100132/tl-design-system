@@ -1,0 +1,36 @@
+name: Phase0 Foundation CI
+
+on:
+  push:
+    branches: ["001-before-specify-hook", "main"]
+  pull_request:
+
+jobs:
+  foundation-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Build all workspaces
+        run: pnpm build
+      - name: Build storybook
+        run: pnpm storybook:build
+      - name: Phase 0 Guard
+        run: pnpm guard:phase0
+      - name: Validate excluded checks for Phase 0
+        run: |
+          echo "design validation: disabled in Phase 0"
+          echo "token validation: disabled in Phase 0"
+          echo "visual regression: disabled in Phase 0"

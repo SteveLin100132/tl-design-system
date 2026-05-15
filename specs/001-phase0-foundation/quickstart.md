@@ -87,3 +87,17 @@ Phase 0 禁止啟用：
 ## 8. 完成判定
 
 若本地與 CI 驗證皆成功，且無任何 Phase 0 禁止項，則可進入下一步 `/speckit.tasks`。
+
+## 9. 本次實作 Smoke 記錄（2026-05-15）
+
+本次在本地已執行並通過以下 script-based 驗證：
+
+```bash
+node tooling/verify/workspace-linking.mjs
+node tooling/verify/turbo-foundation.mjs
+node tooling/verify/app-shell-boundary.mjs
+node tooling/ci/phase0-guard.mjs
+node tooling/deploy/preview-only-guard.mjs
+```
+
+說明：當前環境未提供 `pnpm` 可執行檔，因此 `pnpm install/lint/typecheck/build` 未在本機執行；需於具備 pnpm 的環境或 CI 中完成最終命令級驗證。

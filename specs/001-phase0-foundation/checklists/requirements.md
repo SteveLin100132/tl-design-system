@@ -33,3 +33,4 @@
 
 - 已完成驗證，無待解釐清標記。
 - 範圍限制已明確約束 Phase 0 僅交付基礎建設。
+- 2026-05-15 smoke checks：`workspace-linking`、`turbo-foundation`、`app-shell-boundary`、`phase0-guard`、`preview-only-guard` 均在本地執行通過。

@@ -1,4 +1,4 @@
-# Tasks: Phase 0 Foundation 基礎建設
+﻿# Tasks: Phase 0 Foundation 基礎建設
 
 **Input**: Design documents from `/specs/001-phase0-foundation/`
 
@@ -12,12 +12,12 @@
 
 **Purpose**: 建立 monorepo bootstrap 基線，讓 workspace 可被安裝與編排。
 
-- [ ] T001 建立基礎目錄骨架 `apps/`、`packages/`、`registry/`、`tooling/` 並加入必要占位檔於 `apps/.gitkeep`, `packages/.gitkeep`, `registry/.gitkeep`, `tooling/.gitkeep`
-- [ ] T002 建立 root workspace 腳本與基線設定於 `package.json`
-- [ ] T003 建立 pnpm workspace 定義於 `pnpm-workspace.yaml`
-- [ ] T004 建立 turborepo pipeline 基線於 `turbo.json`
-- [ ] T005 [P] 鎖定 Node 與 pnpm 主版本策略於 `.nvmrc` 與 `package.json`
-- [ ] T006 [P] 建立 pnpm 安裝與快取基線設定於 `.npmrc`
+- [X] T001 建立基礎目錄骨架 `apps/`、`packages/`、`registry/`、`tooling/` 並加入必要占位檔於 `apps/.gitkeep`, `packages/.gitkeep`, `registry/.gitkeep`, `tooling/.gitkeep`
+- [X] T002 建立 root workspace 腳本與基線設定於 `package.json`
+- [X] T003 建立 pnpm workspace 定義於 `pnpm-workspace.yaml`
+- [X] T004 建立 turborepo pipeline 基線於 `turbo.json`
+- [X] T005 [P] 鎖定 Node 與 pnpm 主版本策略於 `.nvmrc` 與 `package.json`
+- [X] T006 [P] 建立 pnpm 安裝與快取基線設定於 `.npmrc`
 
 ---
 
@@ -27,12 +27,12 @@
 
 **⚠️ CRITICAL**: 本階段完成前不得開始任何 User Story 任務。
 
-- [ ] T007 建立 TypeScript strict shared config package 於 `packages/tsconfig/package.json` 與 `packages/tsconfig/base.json`
-- [ ] T008 建立 ESLint shared config package 於 `packages/eslint-config/package.json` 與 `packages/eslint-config/index.js`
-- [ ] T009 [P] 建立 Prettier 基線設定於 `tooling/prettier/prettier.config.cjs`
-- [ ] T010 [P] 建立 Tailwind base config（token-ready, no values）於 `packages/tailwind/package.json` 與 `packages/tailwind/tailwind.config.ts`
-- [ ] T011 建立 Phase 0 邊界阻擋腳本（路徑/關鍵字/輸出型態）於 `tooling/ci/phase0-guard.mjs`
-- [ ] T012 建立 workspace 共用檢查命令對映（lint/typecheck/build/storybook build）於 `package.json`
+- [X] T007 建立 TypeScript strict shared config package 於 `packages/tsconfig/package.json` 與 `packages/tsconfig/base.json`
+- [X] T008 建立 ESLint shared config package 於 `packages/eslint-config/package.json` 與 `packages/eslint-config/index.js`
+- [X] T009 [P] 建立 Prettier 基線設定於 `tooling/prettier/prettier.config.cjs`
+- [X] T010 [P] 建立 Tailwind base config（token-ready, no values）於 `packages/tailwind/package.json` 與 `packages/tailwind/tailwind.config.ts`
+- [X] T011 建立 Phase 0 邊界阻擋腳本（路徑/關鍵字/輸出型態）於 `tooling/ci/phase0-guard.mjs`
+- [X] T012 建立 workspace 共用檢查命令對映（lint/typecheck/build/storybook build）於 `package.json`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin.
 
@@ -46,14 +46,14 @@
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] 建立 portal/storybook 工作區占位定義於 `apps/portal/package.json` 與 `apps/storybook/package.json`
-- [ ] T014 [P] [US1] 建立 UI package 空匯出結構於 `packages/ui/package.json` 與 `packages/ui/src/index.ts`
-- [ ] T015 [P] [US1] 建立 tokens package schema placeholder 於 `packages/tokens/package.json` 與 `packages/tokens/src/schema.ts`
-- [ ] T016 [P] [US1] 建立 utils package 空殼於 `packages/utils/package.json` 與 `packages/utils/src/index.ts`
-- [ ] T017 [P] [US1] 建立 icons package 空殼於 `packages/icons/package.json` 與 `packages/icons/src/index.ts`
-- [ ] T018 [US1] 建立 workspace 相依連結驗證腳本於 `tooling/verify/workspace-linking.mjs`
-- [ ] T019 [US1] 建立 turbo 快取/平行/隔離建置驗證腳本於 `tooling/verify/turbo-foundation.mjs`
-- [ ] T020 [US1] 補齊各 package build/typecheck/lint scripts 於 `packages/ui/package.json`, `packages/tokens/package.json`, `packages/utils/package.json`, `packages/icons/package.json`
+- [X] T013 [US1] 建立 portal/storybook 工作區占位定義於 `apps/portal/package.json` 與 `apps/storybook/package.json`
+- [X] T014 [P] [US1] 建立 UI package 空匯出結構於 `packages/ui/package.json` 與 `packages/ui/src/index.ts`
+- [X] T015 [P] [US1] 建立 tokens package schema placeholder 於 `packages/tokens/package.json` 與 `packages/tokens/src/schema.ts`
+- [X] T016 [P] [US1] 建立 utils package 空殼於 `packages/utils/package.json` 與 `packages/utils/src/index.ts`
+- [X] T017 [P] [US1] 建立 icons package 空殼於 `packages/icons/package.json` 與 `packages/icons/src/index.ts`
+- [X] T018 [US1] 建立 workspace 相依連結驗證腳本於 `tooling/verify/workspace-linking.mjs`
+- [X] T019 [US1] 建立 turbo 快取/平行/隔離建置驗證腳本於 `tooling/verify/turbo-foundation.mjs`
+- [X] T020 [US1] 補齊各 package build/typecheck/lint scripts 於 `packages/ui/package.json`, `packages/tokens/package.json`, `packages/utils/package.json`, `packages/icons/package.json`
 
 **Checkpoint**: User Story 1 可獨立驗證 monorepo 基線能力。
 
@@ -67,13 +67,13 @@
 
 ### Implementation for User Story 2
 
-- [ ] T021 [US2] 初始化 Next.js App Router 殼層於 `apps/portal/package.json`, `apps/portal/tsconfig.json`, `apps/portal/next.config.mjs`
-- [ ] T022 [US2] 建立 portal 基礎 layout 與 landing skeleton 於 `apps/portal/app/layout.tsx` 與 `apps/portal/app/page.tsx`
-- [ ] T023 [US2] 建立 `/docs` placeholder route 於 `apps/portal/app/docs/page.tsx`
-- [ ] T024 [US2] 初始化 Storybook baseline 設定於 `apps/storybook/package.json`, `apps/storybook/.storybook/main.ts`, `apps/storybook/.storybook/preview.ts`
-- [ ] T025 [US2] 建立 empty component index 與空 stories 入口於 `apps/storybook/src/index.ts` 與 `apps/storybook/src/empty.stories.tsx`
-- [ ] T026 [P] [US2] 建立 app shell 邊界驗證腳本（禁止真實 UI/stories）於 `tooling/verify/app-shell-boundary.mjs`
-- [ ] T027 [US2] 補齊 portal/storybook 啟動與建置腳本於 `apps/portal/package.json` 與 `apps/storybook/package.json`
+- [X] T021 [US2] 初始化 Next.js App Router 殼層於 `apps/portal/package.json`, `apps/portal/tsconfig.json`, `apps/portal/next.config.mjs`
+- [X] T022 [US2] 建立 portal 基礎 layout 與 landing skeleton 於 `apps/portal/app/layout.tsx` 與 `apps/portal/app/page.tsx`
+- [X] T023 [US2] 建立 `/docs` placeholder route 於 `apps/portal/app/docs/page.tsx`
+- [X] T024 [US2] 初始化 Storybook baseline 設定於 `apps/storybook/package.json`, `apps/storybook/.storybook/main.ts`, `apps/storybook/.storybook/preview.ts`
+- [X] T025 [US2] 建立 empty component index 與空 stories 入口於 `apps/storybook/src/index.ts` 與 `apps/storybook/src/empty.stories.tsx`
+- [X] T026 [P] [US2] 建立 app shell 邊界驗證腳本（禁止真實 UI/stories）於 `tooling/verify/app-shell-boundary.mjs`
+- [X] T027 [US2] 補齊 portal/storybook 啟動與建置腳本於 `apps/portal/package.json` 與 `apps/storybook/package.json`
 
 **Checkpoint**: User Story 2 可獨立驗證 app shell 可啟動且內容為空殼。
 
@@ -87,14 +87,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T028 [US3] 建立 Phase 0 CI workflow 主流程於 `.github/workflows/phase0-foundation-ci.yml`
-- [ ] T029 [US3] 在 CI 中接入 lint/typecheck/full build/storybook build job 於 `.github/workflows/phase0-foundation-ci.yml`
-- [ ] T030 [US3] 在 CI 中接入 Phase 0 guard 阻擋規則於 `.github/workflows/phase0-foundation-ci.yml`
-- [ ] T031 [US3] 明確排除 design validation/token validation/visual regression 於 `.github/workflows/phase0-foundation-ci.yml`
-- [ ] T032 [P] [US3] 建立 portal Netlify preview 設定於 `tooling/deploy/netlify/portal.toml`
-- [ ] T033 [P] [US3] 建立 storybook Netlify preview 設定於 `tooling/deploy/netlify/storybook.toml`
-- [ ] T034 [US3] 建立 preview-only production guard 腳本於 `tooling/deploy/preview-only-guard.mjs`
-- [ ] T035 [US3] 建立 preview deployment workflow 於 `.github/workflows/netlify-preview.yml`
+- [X] T028 [US3] 建立 Phase 0 CI workflow 主流程於 `.github/workflows/phase0-foundation-ci.yml`
+- [X] T029 [US3] 在 CI 中接入 lint/typecheck/full build/storybook build job 於 `.github/workflows/phase0-foundation-ci.yml`
+- [X] T030 [US3] 在 CI 中接入 Phase 0 guard 阻擋規則於 `.github/workflows/phase0-foundation-ci.yml`
+- [X] T031 [US3] 明確排除 design validation/token validation/visual regression 於 `.github/workflows/phase0-foundation-ci.yml`
+- [X] T032 [P] [US3] 建立 portal Netlify preview 設定於 `tooling/deploy/netlify/portal.toml`
+- [X] T033 [P] [US3] 建立 storybook Netlify preview 設定於 `tooling/deploy/netlify/storybook.toml`
+- [X] T034 [US3] 建立 preview-only production guard 腳本於 `tooling/deploy/preview-only-guard.mjs`
+- [X] T035 [US3] 建立 preview deployment workflow 於 `.github/workflows/netlify-preview.yml`
 
 **Checkpoint**: User Story 3 可獨立驗證 CI/CD 與 preview deployment wiring。
 
@@ -104,10 +104,10 @@
 
 **Purpose**: 收斂跨故事一致性、文檔與最終驗證。
 
-- [ ] T036 [P] 更新 Phase 0 開發與驗證說明於 `docs/development-roadmap.md`
-- [ ] T037 將最終驗證步驟回寫 quickstart 於 `specs/001-phase0-foundation/quickstart.md`
-- [ ] T038 [P] 補齊 tasks 與 plan 一致性說明於 `specs/001-phase0-foundation/plan.md`
-- [ ] T039 執行並記錄最終 smoke 檢查結果於 `specs/001-phase0-foundation/checklists/requirements.md`
+- [X] T036 [P] 更新 Phase 0 開發與驗證說明於 `docs/development-roadmap.md`
+- [X] T037 將最終驗證步驟回寫 quickstart 於 `specs/001-phase0-foundation/quickstart.md`
+- [X] T038 [P] 補齊 tasks 與 plan 一致性說明於 `specs/001-phase0-foundation/plan.md`
+- [X] T039 執行並記錄最終 smoke 檢查結果於 `specs/001-phase0-foundation/checklists/requirements.md`
 
 ---
 

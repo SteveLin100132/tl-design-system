@@ -1,0 +1,74 @@
+{
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": "\"Inter\", sans-serif"
+      },
+      "sansTC": {
+        "$type": "fontFamily",
+        "$value": "\"Noto Sans TC\", sans-serif"
+      }
+    },
+    "fontSize": {
+      "2xl": {
+        "$type": "dimension",
+        "$value": "36px"
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "42px"
+      },
+      "4xl": {
+        "$type": "dimension",
+        "$value": "56px"
+      },
+      "base": {
+        "$type": "dimension",
+        "$value": "18px"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "22px"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "14px"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "28px"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px"
+      }
+    },
+    "fontWeight": {
+      "bold": {
+        "$type": "number",
+        "$value": 700
+      },
+      "extrabold": {
+        "$type": "number",
+        "$value": 800
+      },
+      "light": {
+        "$type": "number",
+        "$value": 300
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 500
+      },
+      "regular": {
+        "$type": "number",
+        "$value": 400
+      },
+      "semibold": {
+        "$type": "number",
+        "$value": 600
+      }
+    }
+  }
+}

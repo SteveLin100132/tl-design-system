@@ -1,0 +1,68 @@
+{
+  "color": {
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.surface.border}"
+      }
+    },
+    "brand": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.orange.o500}"
+      },
+      "primaryDark": {
+        "$type": "color",
+        "$value": "{color.orange.o600}"
+      },
+      "primaryLight": {
+        "$type": "color",
+        "$value": "{color.orange.o400}"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.blue.b500}"
+      },
+      "secondaryDark": {
+        "$type": "color",
+        "$value": "{color.blue.b600}"
+      },
+      "secondaryLight": {
+        "$type": "color",
+        "$value": "{color.blue.b400}"
+      }
+    },
+    "surface": {
+      "elevated": {
+        "$type": "color",
+        "$value": "{color.surface.card}"
+      },
+      "page": {
+        "$type": "color",
+        "$value": "{color.surface.background}"
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.surface.card2}"
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.text.t1}"
+      },
+      "inverted": {
+        "$type": "color",
+        "$value": "{color.text.tw}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{color.text.t2}"
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.text.t3}"
+      }
+    }
+  }
+}

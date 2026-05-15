@@ -1,0 +1,22 @@
+{
+  "color": {
+    "status": {
+      "danger": {
+        "$type": "color",
+        "$value": "{color.semantic.danger}"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.semantic.info}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.semantic.success}"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.semantic.warning}"
+      }
+    }
+  }
+}

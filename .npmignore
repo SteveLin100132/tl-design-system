@@ -1,0 +1,36 @@
+# Dependencies and caches
+node_modules/
+.pnpm-store/
+.npm/
+
+# Build and test outputs
+dist/
+build/
+coverage/
+.storybook-static/
+.next/
+out/
+playwright-report/
+test-results/
+.turbo/
+*.tsbuildinfo
+
+# Logs and temp
+*.log
+*.tmp
+*.swp
+
+# Environment files
+.env*
+
+# VCS and editor
+.git/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

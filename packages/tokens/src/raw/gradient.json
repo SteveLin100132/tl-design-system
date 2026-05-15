@@ -1,0 +1,20 @@
+{
+  "gradient": {
+    "blue": {
+      "$type": "gradient",
+      "$value": "linear-gradient(135deg, #60a5fa, #1d4ed8)"
+    },
+    "brand": {
+      "$type": "gradient",
+      "$value": "linear-gradient(\n          135deg,\n          #f97316 0%,\n          #ea580c 40%,\n          #2563eb 100%\n        )"
+    },
+    "orange": {
+      "$type": "gradient",
+      "$value": "linear-gradient(135deg, #fb923c, #ea580c)"
+    },
+    "sidebar": {
+      "$type": "gradient",
+      "$value": "linear-gradient(\n          175deg,\n          #0f172a 0%,\n          #1e293b 60%,\n          #1e3a8a 100%\n        )"
+    }
+  }
+}

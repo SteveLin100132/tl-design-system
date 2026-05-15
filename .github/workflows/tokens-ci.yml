@@ -1,0 +1,41 @@
+name: tokens-ci
+
+on:
+  pull_request:
+    paths:
+      - docs/design/trendlink-design-system.html
+      - packages/tokens/**
+      - .github/workflows/tokens-ci.yml
+  workflow_dispatch:
+
+jobs:
+  verify-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Extract tokens
+        run: pnpm --filter @tl/tokens run extract
+
+      - name: Build tokens
+        run: pnpm --filter @tl/tokens run build
+
+      - name: Validate tokens
+        run: pnpm --filter @tl/tokens run validate
+
+      - name: Verify deterministic outputs
+        run: git diff --exit-code packages/tokens/dist/

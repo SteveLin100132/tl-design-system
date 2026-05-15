@@ -1,0 +1,90 @@
+{
+  "color": {
+    "semantic": {
+      "danger": {
+        "$type": "color",
+        "$value": "#ef4444"
+      },
+      "dangerBg": {
+        "$type": "color",
+        "$value": "#fef2f2"
+      },
+      "dangerBorder": {
+        "$type": "color",
+        "$value": "#fecaca"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#3b82f6"
+      },
+      "infoBg": {
+        "$type": "color",
+        "$value": "#eff6ff"
+      },
+      "infoBorder": {
+        "$type": "color",
+        "$value": "#bfdbfe"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#22c55e"
+      },
+      "successBg": {
+        "$type": "color",
+        "$value": "#f0fdf4"
+      },
+      "successBorder": {
+        "$type": "color",
+        "$value": "#bbf7d0"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#f59e0b"
+      },
+      "warningBg": {
+        "$type": "color",
+        "$value": "#fffbeb"
+      },
+      "warningBorder": {
+        "$type": "color",
+        "$value": "#fde68a"
+      }
+    },
+    "surface": {
+      "background": {
+        "$type": "color",
+        "$value": "#f8fafc"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#e2e8f0"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "card2": {
+        "$type": "color",
+        "$value": "#f1f5f9"
+      }
+    },
+    "text": {
+      "t1": {
+        "$type": "color",
+        "$value": "#0f172a"
+      },
+      "t2": {
+        "$type": "color",
+        "$value": "#475569"
+      },
+      "t3": {
+        "$type": "color",
+        "$value": "#94a3b8"
+      },
+      "tw": {
+        "$type": "color",
+        "$value": "#ffffff"
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "color": {
+    "blue": {
+      "b100": {
+        "$type": "color",
+        "$value": "#dbeafe"
+      },
+      "b200": {
+        "$type": "color",
+        "$value": "#bfdbfe"
+      },
+      "b300": {
+        "$type": "color",
+        "$value": "#93c5fd"
+      },
+      "b400": {
+        "$type": "color",
+        "$value": "#60a5fa"
+      },
+      "b50": {
+        "$type": "color",
+        "$value": "#eff6ff"
+      },
+      "b500": {
+        "$type": "color",
+        "$value": "#3b82f6"
+      },
+      "b600": {
+        "$type": "color",
+        "$value": "#2563eb"
+      },
+      "b700": {
+        "$type": "color",
+        "$value": "#1d4ed8"
+      },
+      "b800": {
+        "$type": "color",
+        "$value": "#1e40af"
+      },
+      "b900": {
+        "$type": "color",
+        "$value": "#1e3a8a"
+      }
+    },
+    "neutral": {
+      "n100": {
+        "$type": "color",
+        "$value": "#f1f5f9"
+      },
+      "n200": {
+        "$type": "color",
+        "$value": "#e2e8f0"
+      },
+      "n300": {
+        "$type": "color",
+        "$value": "#cbd5e1"
+      },
+      "n400": {
+        "$type": "color",
+        "$value": "#94a3b8"
+      },
+      "n50": {
+        "$type": "color",
+        "$value": "#f8fafc"
+      },
+      "n500": {
+        "$type": "color",
+        "$value": "#64748b"
+      },
+      "n600": {
+        "$type": "color",
+        "$value": "#475569"
+      },
+      "n700": {
+        "$type": "color",
+        "$value": "#334155"
+      },
+      "n800": {
+        "$type": "color",
+        "$value": "#1e293b"
+      },
+      "n900": {
+        "$type": "color",
+        "$value": "#0f172a"
+      }
+    },
+    "orange": {
+      "o100": {
+        "$type": "color",
+        "$value": "#ffedd5"
+      },
+      "o200": {
+        "$type": "color",
+        "$value": "#fed7aa"
+      },
+      "o300": {
+        "$type": "color",
+        "$value": "#fdba74"
+      },
+      "o400": {
+        "$type": "color",
+        "$value": "#fb923c"
+      },
+      "o50": {
+        "$type": "color",
+        "$value": "#fff7ed"
+      },
+      "o500": {
+        "$type": "color",
+        "$value": "#f97316"
+      },
+      "o600": {
+        "$type": "color",
+        "$value": "#ea580c"
+      },
+      "o700": {
+        "$type": "color",
+        "$value": "#c2410c"
+      },
+      "o800": {
+        "$type": "color",
+        "$value": "#9a3412"
+      },
+      "o900": {
+        "$type": "color",
+        "$value": "#7c2d12"
+      }
+    },
+    "semantic": {
+      "danger": {
+        "$type": "color",
+        "$value": "#ef4444"
+      },
+      "dangerBg": {
+        "$type": "color",
+        "$value": "#fef2f2"
+      },
+      "dangerBorder": {
+        "$type": "color",
+        "$value": "#fecaca"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "#3b82f6"
+      },
+      "infoBg": {
+        "$type": "color",
+        "$value": "#eff6ff"
+      },
+      "infoBorder": {
+        "$type": "color",
+        "$value": "#bfdbfe"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#22c55e"
+      },
+      "successBg": {
+        "$type": "color",
+        "$value": "#f0fdf4"
+      },
+      "successBorder": {
+        "$type": "color",
+        "$value": "#bbf7d0"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "#f59e0b"
+      },
+      "warningBg": {
+        "$type": "color",
+        "$value": "#fffbeb"
+      },
+      "warningBorder": {
+        "$type": "color",
+        "$value": "#fde68a"
+      }
+    },
+    "surface": {
+      "background": {
+        "$type": "color",
+        "$value": "#f8fafc"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#e2e8f0"
+      },
+      "card": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "card2": {
+        "$type": "color",
+        "$value": "#f1f5f9"
+      }
+    },
+    "text": {
+      "t1": {
+        "$type": "color",
+        "$value": "#0f172a"
+      },
+      "t2": {
+        "$type": "color",
+        "$value": "#475569"
+      },
+      "t3": {
+        "$type": "color",
+        "$value": "#94a3b8"
+      },
+      "tw": {
+        "$type": "color",
+        "$value": "#ffffff"
+      }
+    }
+  }
+}

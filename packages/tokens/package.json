@@ -1,21 +1,36 @@
 {
-  "name": "@trendlink/tokens",
-  "version": "0.0.0",
+  "name": "@tl/tokens",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/schema.d.ts",
-      "default": "./dist/schema.js"
-    }
+      "default": "./dist/tokens.js"
+    },
+    "./tailwind": {
+      "default": "./dist/tailwind/preset.js"
+    },
+    "./variables.css": "./dist/variables.css",
+    "./tokens.json": "./dist/tokens.json"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "extract": "tsx scripts/extract.ts",
+    "build": "pnpm run build:all",
+    "build:all": "pnpm run build:schema && style-dictionary build --config style-dictionary.config.js",
+    "build:schema": "tsx scripts/build-schema.ts",
+    "build:css": "pnpm run build:schema && style-dictionary build --config style-dictionary.config.js --platform css",
+    "validate": "tsx scripts/validate-refs.ts && tsx scripts/validate-schema.ts",
+    "test": "pnpm -C ../.. exec vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "echo \"tokens lint placeholder\""
   },
   "devDependencies": {
     "@trendlink/tsconfig": "workspace:*",
-    "typescript": "^5.6.3"
+    "cheerio": "^1.0.0",
+    "postcss": "^8.5.6",
+    "style-dictionary": "^4.4.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
   }
 }

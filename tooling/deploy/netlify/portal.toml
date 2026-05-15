@@ -1,0 +1,5 @@
+site = "portal"
+environment = "preview"
+app = "@trendlink/portal"
+command = "pnpm --filter @trendlink/portal build"
+publish = "apps/portal/.next"

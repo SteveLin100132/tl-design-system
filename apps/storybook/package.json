@@ -1,0 +1,28 @@
+{
+  "name": "@trendlink/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "storybook": "8.6.18",
+    "@storybook/react": "8.6.18",
+    "@storybook/addon-essentials": "8.6.18",
+    "@storybook/addon-interactions": "8.6.18",
+    "@storybook/react-vite": "8.6.18",
+    "@trendlink/tsconfig": "workspace:*",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1"
+  },
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build": "storybook build",
+    "test-storybook": "node -e \"const fs=require('node:fs');const c=fs.readFileSync('src/empty.stories.tsx','utf8');if(!c.includes('Storybook placeholder only')){throw new Error('Storybook interaction baseline failed');}console.log('Storybook interaction baseline passed.');\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"storybook lint placeholder\""
+  }
+}

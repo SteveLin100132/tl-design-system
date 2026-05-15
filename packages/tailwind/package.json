@@ -1,0 +1,15 @@
+{
+  "name": "@trendlink/tailwind",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "tailwind.config.ts",
+  "scripts": {
+    "build": "echo \"tailwind config package\"",
+    "typecheck": "echo \"typecheck not required\"",
+    "lint": "echo \"lint not required\""
+  },
+  "dependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

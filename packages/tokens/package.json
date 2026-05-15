@@ -1,0 +1,21 @@
+{
+  "name": "@trendlink/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/schema.d.ts",
+      "default": "./dist/schema.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo \"tokens lint placeholder\""
+  },
+  "devDependencies": {
+    "@trendlink/tsconfig": "workspace:*",
+    "typescript": "^5.6.3"
+  }
+}

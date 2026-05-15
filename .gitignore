@@ -1,0 +1,30 @@
+# Node / JS
+node_modules/
+.pnpm-store/
+.npm/
+
+# Build outputs
+dist/
+build/
+coverage/
+.storybook-static/
+.next/
+out/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.turbo/
+
+# Env
+.env*
+
+# Logs
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
